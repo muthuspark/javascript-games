@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/generate-sitemap.js && vite-ssg build",
     "build:sitemap": "node scripts/generate-sitemap.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:ui": "node scripts/test-library.mjs"
   },
   "dependencies": {
     "vue": "^3.4.21",

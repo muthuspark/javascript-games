@@ -1,108 +1,43 @@
 <template>
-  <article class="card h-100 game-card" itemscope itemtype="https://schema.org/VideoGame">
-    <router-link :to="`/posts/${game.slug}/`" class="card-link" :aria-label="`Play ${game.shortTitle || game.title}`">
-      <img
-        :src="`/posts/${game.slug}/${game.thumbnail}`"
-        :alt="`${game.shortTitle || game.title} game preview`"
-        class="card-img-top"
-        :loading="priority ? 'eager' : 'lazy'"
-        decoding="async"
-        width="300"
-        height="180"
-        itemprop="image"
-      >
-      <div class="card-body">
-        <h2 class="card-title h5" itemprop="name">{{ game.shortTitle || game.title }}</h2>
-        <p class="card-text text-muted" itemprop="description">{{ truncatedDescription }}</p>
-        <div class="card-categories">
-          <span
-            v-for="category in game.categories.slice(0, 2)"
-            :key="category"
-            class="badge bg-secondary"
-            itemprop="genre"
-          >
-            {{ category }}
-          </span>
-        </div>
+  <article class="library-card">
+    <router-link
+      :to="`/posts/${game.slug}/`"
+      class="game-card-link"
+      :aria-label="`Play ${game.shortTitle}`"
+    >
+      <div class="game-art-link">
+        <GameArtwork :slug="game.slug" />
+        <span v-if="game.slug === 'sudoku'" class="art-label"
+          >THE CLASSICS</span
+        >
+        <span v-else-if="game.slug === 'minesweeper'" class="art-label"
+          >FAN FAVORITE</span
+        >
+        <span class="art-play"><AppIcon name="arrow" :size="20" /></span>
       </div>
-      <meta itemprop="url" :content="`https://games.muthu.co/posts/${game.slug}/`">
-      <span itemprop="offers" itemscope itemtype="https://schema.org/Offer" style="display:none">
-        <meta itemprop="price" content="0">
-        <meta itemprop="priceCurrency" content="USD">
-      </span>
+      <div class="game-card-copy">
+        <div class="game-card-meta">
+          <span>{{ game.detail }}</span
+          ><span>FREE</span>
+        </div>
+        <h3>{{ game.shortTitle }}</h3>
+        <p>{{ game.teaser }}</p>
+      </div>
     </router-link>
+    <button
+      class="save-game"
+      :class="{ saved }"
+      :aria-pressed="saved"
+      :aria-label="`${saved ? 'Remove' : 'Save'} ${game.shortTitle}${saved ? ' from favorites' : ' to favorites'}`"
+      @click="$emit('favorite', game.slug)"
+    >
+      <AppIcon name="heart" :size="18" />
+    </button>
   </article>
 </template>
-
 <script setup>
-import { computed } from 'vue'
-
-const props = defineProps({
-  priority: {
-    type: Boolean,
-    default: false
-  },
-  game: {
-    type: Object,
-    required: true
-  }
-})
-
-const truncatedDescription = computed(() => {
-  const desc = props.game.metaDescription || props.game.description
-  if (desc.length > 100) {
-    return desc.substring(0, 100) + '...'
-  }
-  return desc
-})
+import GameArtwork from "./library/GameArtwork.vue";
+import AppIcon from "./library/AppIcon.vue";
+defineProps({ game: { type: Object, required: true }, saved: Boolean });
+defineEmits(["favorite"]);
 </script>
-
-<style scoped>
-.game-card {
-  border: 1px solid var(--color-border);
-  border-radius: 0;
-  background: var(--color-surface);
-  transition: background-color 0.15s;
-}
-
-.game-card:hover {
-  background-color: var(--color-surface-subtle);
-}
-
-.card-link {
-  text-decoration: none;
-  color: inherit;
-  display: block;
-  height: 100%;
-}
-
-.card-img-top {
-  height: 200px;
-  width: 100%;
-  object-fit: contain;
-  padding: 0.75rem;
-  background: var(--color-surface-subtle);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.card-title {
-  font-size: var(--text-heading);
-  font-weight: 600;
-  color: var(--color-text);
-  margin-bottom: 0.5rem;
-  letter-spacing: -0.01em;
-}
-
-.card-text {
-  font-size: var(--text-body);
-  line-height: 1.5;
-  color: var(--color-text-muted);
-}
-
-.card-categories {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
-  margin-top: 0.75rem;
-}
-</style>

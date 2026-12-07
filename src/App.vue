@@ -21,6 +21,7 @@ import Footer from './components/Footer.vue'
 <style>
 /* Import custom styles */
 @import './styles/main.css';
+@import './styles/library.css';
 
 /* Skip link for accessibility */
 .skip-link {

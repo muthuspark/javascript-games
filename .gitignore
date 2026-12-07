@@ -26,3 +26,6 @@ README_files/
 .venv
 prompts.txt
 build_more.sh
+# Local design checks and static-render build cache
+.taste-skill/
+.vite-ssg-temp/
