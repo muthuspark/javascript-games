@@ -1,7 +1,10 @@
 <template>
   <div class="game-artwork" :class="`art-${slug}`" aria-hidden="true">
+    <div v-if="slug === '2048'" class="art-2048-board">
+      <span v-for="(n, i) in [2, 4, '', '', 4, 8, 16, '', 8, 32, 64, '', 16, 128, 256, 2048]" :key="i" :data-value="n">{{ n }}</span>
+    </div>
     <div
-      v-if="
+      v-else-if="
         ['sudoku', 'latin-square', 'magicsquare', 'binary-puzzle'].includes(
           slug,
         )

@@ -2224,3 +2224,11 @@ body {
     display: inline;
   }
 }
+
+/* 2048's numbered tiles double as its catalog artwork. */
+.art-2048 { background: oklch(91% .04 100); }
+.art-2048-board { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(4, 1fr); width: 156px; height: 156px; gap: 5px; padding: 6px; border-radius: 7px; background: oklch(82% .03 135); }
+.art-2048-board span { display: grid; place-items: center; border-radius: 3px; background: oklch(95% .025 100); color: var(--ink); font-size: 13px; font-weight: 750; }
+.art-2048-board [data-value=""] { background: oklch(88% .025 125); }
+.art-2048-board [data-value="16"], .art-2048-board [data-value="32"], .art-2048-board [data-value="64"] { background: oklch(79% .13 75); }
+.art-2048-board [data-value="128"], .art-2048-board [data-value="256"], .art-2048-board [data-value="2048"] { background: var(--green); color: var(--paper); font-size: 11px; }

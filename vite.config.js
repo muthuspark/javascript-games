@@ -15,6 +15,7 @@ export default defineConfig({
       return [
         '/',
         '/about',
+        '/posts/2048/',
         '/posts/sudoku/',
         '/posts/maze/',
         '/posts/tic-tac-toe/',

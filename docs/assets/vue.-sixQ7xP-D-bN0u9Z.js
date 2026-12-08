@@ -1,0 +1,1 @@
+import{B as f,f as u,C as o,D as d,E as v,i,G as l,H as h,I as m}from"./app-BK3hQ4fk.js";function U(t,a={}){const e=a.head||f();if(e)return e.ssr?e.push(t,a):p(e,t,a)}function p(t,a,e={}){const s=u(!1),n=u({});o(()=>{n.value=s.value?{}:v(a)});const r=t.push(n.value,e);return d(n,c=>{r.patch(c)}),m()&&(i(()=>{r.dispose()}),l(()=>{s.value=!0}),h(()=>{s.value=!1})),r}export{U as u};

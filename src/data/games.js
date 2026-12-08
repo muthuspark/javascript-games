@@ -2,6 +2,14 @@
 // Full game metadata is in each game's Vue page component
 export const games = [
   {
+    slug: '2048',
+    title: '2048 - Number Tile Puzzle',
+    shortTitle: '2048',
+    description: 'Slide and merge matching tiles to reach 2048. Play with arrow keys or swipe, undo your last move, and beat your best score.',
+    thumbnail: 'thumbnail.png',
+    categories: ['Puzzles', 'Logic Games', 'Number Games']
+  },
+  {
     slug: 'sudoku',
     title: 'Play Sudoku Online Free',
     shortTitle: 'Sudoku',
