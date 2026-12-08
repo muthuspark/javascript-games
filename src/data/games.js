@@ -2,6 +2,22 @@
 // Full game metadata is in each game's Vue page component
 export const games = [
   {
+    slug: 'nonogram',
+    title: 'Nonogram - Picture Logic Puzzle',
+    shortTitle: 'Nonogram',
+    description: 'Reveal a hidden picture using row and column clues. Fill squares, mark empty spaces, and solve six original 5×5 and 10×10 puzzles.',
+    thumbnail: 'thumbnail.png',
+    categories: ['Puzzles', 'Logic Games', 'Pattern Games']
+  },
+  {
+    slug: 'reversi',
+    title: 'Reversi - Disc Flipping Strategy Game',
+    shortTitle: 'Reversi',
+    description: 'Outflank your opponent to flip their discs. Play against the computer at two strengths or share the board with a friend.',
+    thumbnail: 'thumbnail.png',
+    categories: ['Strategy Games', 'Logic Games', 'Classic Games']
+  },
+  {
     slug: '2048',
     title: '2048 - Number Tile Puzzle',
     shortTitle: '2048',

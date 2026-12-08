@@ -1,6 +1,12 @@
 <template>
   <div class="game-artwork" :class="`art-${slug}`" aria-hidden="true">
-    <div v-if="slug === '2048'" class="art-2048-board">
+    <div v-if="slug === 'nonogram'" class="art-nonogram-board">
+      <span v-for="(n, i) in '0111011111111110111000100'.split('')" :key="i" :class="{ painted: n === '1' }"></span>
+    </div>
+    <div v-else-if="slug === 'reversi'" class="art-reversi-board">
+      <span v-for="(n, i) in 36" :key="i"><i v-if="[7, 8, 13, 14, 15, 20, 21, 26, 27].includes(i)" :class="{ white: [8, 14, 15, 21].includes(i) }"></i></span>
+    </div>
+    <div v-else-if="slug === '2048'" class="art-2048-board">
       <span v-for="(n, i) in [2, 4, '', '', 4, 8, 16, '', 8, 32, 64, '', 16, 128, 256, 2048]" :key="i" :data-value="n">{{ n }}</span>
     </div>
     <div

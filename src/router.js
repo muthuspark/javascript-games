@@ -2,6 +2,8 @@ import { games } from './data/games.js'
 
 // Map slugs to their page components
 const gamePages = {
+  'nonogram': () => import('./pages/games/NonogramPage.vue'),
+  'reversi': () => import('./pages/games/ReversiPage.vue'),
   '2048': () => import('./pages/games/Game2048Page.vue'),
   'sudoku': () => import('./pages/games/SudokuPage.vue'),
   'maze': () => import('./pages/games/MazePage.vue'),

@@ -3,6 +3,7 @@ import { games } from "./games.js";
 // Browsing labels describe the kind of play, independently of SEO categories.
 const groups = {
   Logic: [
+    "nonogram",
     "2048",
     "sudoku",
     "minesweeper",
@@ -20,12 +21,14 @@ const groups = {
     "sokoban",
     "maze",
   ],
-  Strategy: ["tic-tac-toe", "connect4", "nim", "dots-and-boxes", "hex"],
+  Strategy: ["reversi", "tic-tac-toe", "connect4", "nim", "dots-and-boxes", "hex"],
   Words: ["word-search", "hangman", "typing-speed"],
   Memory: ["memory-match", "simon-says"],
   "Quick play": ["reaction-time", "whack-a-mole"],
 };
 const copy = {
+  nonogram: ["A picture in every clue.", "Picture logic"],
+  reversi: ["Turn the board in your favor.", "Play against AI"],
   "2048": ["Slide. Merge. Make room for more.", "Number puzzle"],
   sudoku: ["Every number has its place.", "Number logic"],
   minesweeper: ["A little deduction. A lot of suspense.", "Deduction"],

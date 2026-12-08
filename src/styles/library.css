@@ -2232,3 +2232,14 @@ body {
 .art-2048-board [data-value=""] { background: oklch(88% .025 125); }
 .art-2048-board [data-value="16"], .art-2048-board [data-value="32"], .art-2048-board [data-value="64"] { background: oklch(79% .13 75); }
 .art-2048-board [data-value="128"], .art-2048-board [data-value="256"], .art-2048-board [data-value="2048"] { background: var(--green); color: var(--paper); font-size: 11px; }
+
+/* New puzzle and strategy shelves use the same paper-and-green palette. */
+.art-nonogram { background: oklch(92% .03 100); }
+.art-nonogram-board { display: grid; grid-template-columns: repeat(5, 1fr); width: 140px; height: 140px; gap: 3px; background: var(--line); border: 5px solid var(--line); }
+.art-nonogram-board span { background: var(--paper); }
+.art-nonogram-board .painted { background: var(--green); }
+.art-reversi { background: oklch(90% .04 145); }
+.art-reversi-board { display: grid; grid-template-columns: repeat(6, 1fr); width: 150px; height: 150px; gap: 2px; padding: 5px; background: var(--green); border-radius: 6px; }
+.art-reversi-board > span { display: grid; place-items: center; background: oklch(67% .075 153); }
+.art-reversi-board i { display: block; width: 80%; aspect-ratio: 1; border-radius: 50%; background: var(--ink); }
+.art-reversi-board i.white { background: var(--paper); }

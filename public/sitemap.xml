@@ -14,6 +14,26 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://games.muthu.co/posts/nonogram/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://games.muthu.co/posts/nonogram/thumbnail.png</image:loc>
+      <image:title>Nonogram - Picture Logic Puzzle</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://games.muthu.co/posts/reversi/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://games.muthu.co/posts/reversi/thumbnail.png</image:loc>
+      <image:title>Reversi - Disc Flipping Strategy Game</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://games.muthu.co/posts/2048/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>

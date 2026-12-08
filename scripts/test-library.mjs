@@ -159,8 +159,8 @@ try {
     mobile: false,
   });
   await navigate();
-  assert.equal(await cards(), 28);
-  pass("all 28 games render");
+  assert.equal(await cards(), 30);
+  pass("all 30 games render");
   const loadedFonts = await evaluate(
     "document.fonts.ready.then(() => [...document.fonts].filter(font => font.status === 'loaded').map(font => font.family))",
   );
@@ -177,7 +177,7 @@ try {
   await setInput("qzxnonexistent");
   await waitFor(`!!document.querySelector('.library-empty')`);
   await click(".library-empty button");
-  await waitFor(`document.querySelectorAll('.library-card').length === 28`);
+  await waitFor(`document.querySelectorAll('.library-card').length === 30`);
   pass("empty state recovers");
   await evaluate(
     `Array.from(document.querySelectorAll('.category-tabs button')).find(el => el.textContent.trim() === 'Memory').click()`,
@@ -399,6 +399,8 @@ try {
   assert.equal(await evaluate(`document.querySelectorAll('.tile-flight-2048').length`), 0);
   await send('Emulation.setEmulatedMedia', { features: [] });
   pass('2048 rapid turns, undo/reset during motion, and reduced motion');
+  const { checkNewGames } = await import('./check-new-games.mjs');
+  await checkNewGames({ evaluate, navigate, click, waitFor, send, delay, pass });
   assert.deepEqual(errors, []);
   pass("no uncaught browser exceptions");
   console.log("Library checks passed.");

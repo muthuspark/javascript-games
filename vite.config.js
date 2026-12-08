@@ -15,6 +15,8 @@ export default defineConfig({
       return [
         '/',
         '/about',
+        '/posts/nonogram/',
+        '/posts/reversi/',
         '/posts/2048/',
         '/posts/sudoku/',
         '/posts/maze/',

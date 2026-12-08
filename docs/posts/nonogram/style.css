@@ -1,0 +1,37 @@
+.nonogram-game { max-width: 520px; margin: 2rem auto 3rem; }
+.nonogram-toolbar { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.nonogram-toolbar label { display: flex; flex-direction: column; gap: 5px; font-size: .8rem; color: var(--muted); }
+.nonogram-toolbar select { min-height: 44px; border-radius: 7px; color: var(--ink); }
+.nonogram-progress { font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nonogram-actions, .nonogram-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.nonogram-game button:not(.nonogram-cell) { min-height: 44px; border-radius: 7px; }
+.nonogram-tools button[aria-pressed="true"], .nonogram-game [data-next] { background: var(--green); color: var(--paper); border-color: var(--green); }
+.nonogram-game button:disabled { opacity: .45; cursor: default; }
+.nonogram-instructions { font-size: .875rem; color: var(--muted); margin-bottom: 16px; }
+.nonogram-board { display: grid; grid-template-columns: 64px repeat(var(--size, 5), minmax(0, 1fr)); border-right: 1px solid var(--green); border-bottom: 1px solid var(--green); margin-bottom: 16px; }
+.nonogram-corner { display: grid; place-items: end center; padding: 4px; font-size: .7rem; white-space: nowrap; color: var(--muted); }
+.nonogram-clue { display: flex; font-size: .875rem; font-variant-numeric: tabular-nums; font-weight: 650; color: var(--ink); background: var(--color-surface-subtle); }
+.column-clue { flex-direction: column; justify-content: end; align-items: center; padding: 8px 0; line-height: 1.35; border-bottom: 1px solid var(--green); }
+.row-clue { justify-content: end; align-items: center; padding-right: 9px; word-spacing: 5px; border-right: 1px solid var(--green); }
+.nonogram-clue.complete { color: var(--green); background: var(--soft-green); }
+.nonogram-game button.nonogram-cell { aspect-ratio: 1; min-height: 0; min-width: 0; width: 100%; padding: 0; margin: 0; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: var(--paper); color: var(--muted); font-size: 1.3rem; line-height: 1; touch-action: manipulation; transition: background-color 120ms; }
+.nonogram-game button.nonogram-cell[data-value="1"] { background: var(--green); }
+.nonogram-game button.nonogram-cell[data-value="-1"] { background: var(--color-surface-subtle); }
+.nonogram-game button.nonogram-cell:hover { box-shadow: inset 0 0 0 2px var(--orange); }
+.nonogram-game button.nonogram-cell:focus-visible { outline-offset: -3px; position: relative; z-index: 1; outline-color: var(--orange); }
+.nonogram-game button.nonogram-cell:active { transform: none; }
+.nonogram-game button.block-edge-right { border-right: 2px solid var(--green); }
+.nonogram-game button.block-edge-bottom { border-bottom: 2px solid var(--green); }
+.nonogram-status { min-height: 3em; font-size: .9rem; }
+.nonogram-game[data-state="won"] .nonogram-status { color: var(--green); font-weight: 700; }
+.nonogram-note { font-size: .75rem; color: var(--muted); margin: 0; }
+@media (max-width: 480px) {
+  .nonogram-board { grid-template-columns: 48px repeat(var(--size, 5), minmax(0, 1fr)); }
+  .nonogram-clue { font-size: .75rem; }
+  .row-clue { word-spacing: 1px; padding-right: 5px; }
+  .nonogram-actions button { flex: 1; padding-inline: 8px; }
+  .nonogram-tools button { flex: 1; }
+  .nonogram-toolbar { gap: 8px; }
+  .nonogram-toolbar select { padding-inline: 8px; }
+  .nonogram-progress { font-size: .75rem; }
+}
